@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>エルプリモゲーム</title>
+
+<style>
+body{
+    margin:0;
+    background:#222;
+    overflow:hidden;
+    font-family:sans-serif;
+}
+
+#game{
+    width:800px;
+    height:400px;
+    background:#87CEEB;
+    margin:auto;
+    position:relative;
+    border:4px solid black;
+}
+
+#player{
+    width:50px;
+    height:80px;
+    background:blue;
+    position:absolute;
+    bottom:0;
+    left:100px;
+    border-radius:10px;
+}
+
+#enemy{
+    width:50px;
+    height:80px;
+    background:red;
+    position:absolute;
+    bottom:0;
+    right:0;
+    border-radius:10px;
+}
+
+#score{
+    position:absolute;
+    top:10px;
+    left:10px;
+    font-size:20px;
+    color:black;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+<div id="score">Score:0</div>
+<div id="player"></div>
+<div id="enemy"></div>
+</div>
+
+<script>
+
+const player = document.getElementById("player")
+const enemy = document.getElementById("enemy")
+const scoreText = document.getElementById("score")
+
+let playerX = 100
+let enemyX = 750
+let score = 0
+let gameOver = false
+
+document.addEventListener("keydown",function(e){
+
+if(gameOver)return
+
+if(e.key==="ArrowRight"){
+    playerX +=20
+}
+
+if(e.key==="ArrowLeft"){
+    playerX -=20
+}
+
+if(e.key===" "){
+    punch()
+}
+
+player.style.left = playerX+"px"
+
+})
+
+function punch(){
+
+if(Math.abs(playerX - enemyX) < 80){
+
+score++
+scoreText.innerText = "Score:"+score
+
+enemyX = 750
+}
+
+}
+
+function moveEnemy(){
+
+if(gameOver)return
+
+enemyX -=4
+
+enemy.style.left = enemyX+"px"
+
+if(Math.abs(playerX - enemyX) < 40){
+
+alert("ゲームオーバー！ Score:"+score)
+gameOver = true
+
+}
+
+if(enemyX < -50){
+
+enemyX = 750
+
+}
+
+}
+
+setInterval(moveEnemy,20)
+
+</script>
+
+</body>
+</html>
